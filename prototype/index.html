@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>原型导航 · 文脉童行</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="index">
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<main id="main" tabindex="-1" class="navpage">
+
+  <!-- 产品说明 -->
+  <section class="navpage-hero" aria-labelledby="p0-title">
+    <h1 class="navpage-title" id="p0-title">
+      <span class="navpage-seal"><svg class="icon" aria-hidden="true"><use href="#i-scroll"></use></svg></span>
+      「文脉童行」产品原型
+    </h1>
+    <p class="navpage-lede">
+      面向 6–12 岁儿童与家长的小程序产品原型：以中国传统文化（诗词、成语、节气、节日、非遗）为学习素材，
+      以「每日任务打卡 + 印章徽章激励 + 成长档案」构成成长陪伴闭环。本页为评审导航页，
+      不属于小程序内页面；下方 9 张卡片对应原型的 9 个屏幕（P0–P8）。
+    </p>
+    <p class="muted small">
+      纯静态多页原型：零依赖、零构建、零网络请求，<code>file://</code> 直接打开或任意静态服务器均可运行。
+      推荐主链路走查：首页 → 内容详情（完成问答）→ 任务（打卡）→ 印章入账 → 成长档案 → 家长中心周报。
+    </p>
+  </section>
+
+  <!-- 9 屏入口 -->
+  <section aria-labelledby="p0-screens">
+    <h2 id="p0-screens">9 屏走查入口</h2>
+    <div class="navpage-grid mt-3">
+
+      <a class="nav-card" href="home.html">
+        <span class="nav-card-tag">P1 · 首页</span>
+        <span class="nav-card-name">今日文化</span>
+        <span class="nav-card-file">home.html</span>
+        <span class="nav-card-tip">今日卡骨架 600ms；连续打卡条；横滑推荐（键盘 ← → 可滚）。</span>
+      </a>
+
+      <a class="nav-card" href="discover.html">
+        <span class="nav-card-tag">P2 · 发现</span>
+        <span class="nav-card-name">传统文化课堂</span>
+        <span class="nav-card-file">discover.html</span>
+        <span class="nav-card-tip">五分类页内 Tab（方向键切换）；每类 ≥3 条内容。</span>
+      </a>
+
+      <a class="nav-card" href="detail.html?id=solar-001&amp;from=home">
+        <span class="nav-card-tag">P3 · 内容详情</span>
+        <span class="nav-card-name">通用详情模板</span>
+        <span class="nav-card-file">detail.html?id=…</span>
+        <span class="nav-card-tip">正文 + 注释 + 听一听占位 + 随堂问答（对/错三重编码）；无效 id 演示空态。</span>
+      </a>
+
+      <a class="nav-card" href="tasks.html">
+        <span class="nav-card-tag">P4 · 任务</span>
+        <span class="nav-card-name">今日打卡</span>
+        <span class="nav-card-file">tasks.html</span>
+        <span class="nav-card-tip">进度环 + 三组任务复选卡；加载/错误/空三态齐备（?state=error）。</span>
+      </a>
+
+      <a class="nav-card" href="tasks.html">
+        <span class="nav-card-tag">P5 · 打卡确认弹层</span>
+        <span class="nav-card-name">印章入账</span>
+        <span class="nav-card-file">tasks.html（内嵌弹层）</span>
+        <span class="nav-card-tip">勾选任务触发；印章动效尊重减弱动效设置；中断路径可演示。</span>
+      </a>
+
+      <a class="nav-card" href="growth.html">
+        <span class="nav-card-tag">P6 · 成长档案</span>
+        <span class="nav-card-name">我的成长</span>
+        <span class="nav-card-file">growth.html</span>
+        <span class="nav-card-tip">三态齐备；时间轴筛选（全部/打卡/印章）可演示空态。</span>
+      </a>
+
+      <a class="nav-card" href="badges.html">
+        <span class="nav-card-tag">P7 · 徽章墙</span>
+        <span class="nav-card-name">我的徽章</span>
+        <span class="nav-card-file">badges.html</span>
+        <span class="nav-card-tip">10 枚徽章含已解锁/未解锁双状态；详情弹层说明获得条件。</span>
+      </a>
+
+      <a class="nav-card" href="parent.html">
+        <span class="nav-card-tag">P8 · 家长中心</span>
+        <span class="nav-card-name">家长专区</span>
+        <span class="nav-card-file">parent.html</span>
+        <span class="nav-card-tip">家长验证弹层（示意）；周报；任务管理新增/下架联动任务页。</span>
+      </a>
+
+      <a class="nav-card" href="README.md">
+        <span class="nav-card-tag">文档</span>
+        <span class="nav-card-name">说明与自查清单</span>
+        <span class="nav-card-file">README.md</span>
+        <span class="nav-card-tip">运行方式、页面清单、mock 数据位置、重置方法、AC 自查表。</span>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- 演示控制 -->
+  <section class="navpage-panel" aria-labelledby="p0-demo">
+    <h2 id="p0-demo">演示控制</h2>
+    <p class="muted small">「文脉童行」演示数据仅保存在本浏览器 localStorage（键名 <code>wpdemo.state.v1</code>），可随时重置。重置后打卡计数、徽章、时间轴都会回到初始演示状态（AC-09）。</p>
+    <p class="row-wrap">
+      <button class="btn btn-primary" type="button" id="btn-reset-demo">重置演示数据</button>
+      <a class="btn btn-quiet" href="tasks.html?state=error">演示错误态（tasks.html?state=error）</a>
+    </p>
+    <p class="muted small">错误态说明：任意页面 URL 追加 <code>?state=error</code> 即可看到「加载失败 + 重试」演示；重试会自动去掉该参数重新加载。文件在无痕模式等受限环境下会自动降级为内存存档（刷新后不保留）。</p>
+    <p class="storage-note is-hidden" id="storage-note">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+      <span>当前浏览器环境无法使用 localStorage，演示数据将只保存在本次页面会话的内存中（刷新后丢失）。</span>
+    </p>
+  </section>
+
+  <!-- 自查清单 -->
+  <section class="navpage-panel" aria-labelledby="p0-check">
+    <h2 id="p0-check">评审快速自查（完整清单见 README.md）</h2>
+    <ul class="nav-list mt-2">
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>P0–P8 九屏全部可达，无 404、无空白页（AC-01）。</span></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>主链路：首页 → 详情问答 → 任务打卡 → 印章入账 → 成长档案 → 家长周报一次走通（AC-02）。</span></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>仅用键盘（Tab / Enter / Space / Esc / 方向键）可完成主链路全程（AC-11）。</span></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>弹层焦点困闭、Esc 与关闭按钮双通道、关闭后焦点归还（AC-07/AC-12）。</span></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>开启系统「减弱动态效果」后，印章动效被跳过、结果一致（AC-16）。</span></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>320 / 375 / 414px 无横向滚动；≥768px 呈现居中手机画布（AC-18/AC-20）。</span></li>
+    </ul>
+  </section>
+
+  <footer class="foot-note">
+    <p>仓库 leo-test · 分支 feature/requirement-2-20261216-1835 · 原型仅供评审演示，不连接任何真实服务</p>
+  </footer>
+
+</main>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

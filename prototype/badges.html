@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>徽章墙 · 文脉童行</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="badges">
+<p class="frame-note">手机画布预览 · 原型基准视口 375×812，桌面端呈现 390px 居中画布</p>
+
+<div class="device">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="appbar">
+    <div class="appbar-row">
+      <a class="icon-btn" href="growth.html" aria-label="返回上一页">
+        <svg class="icon" aria-hidden="true"><use href="#i-back"></use></svg>
+      </a>
+      <h1 class="appbar-title">徽章墙</h1>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <section class="section" aria-labelledby="h-badges">
+      <h2 class="sr-only" id="h-badges">我的徽章</h2>
+      <p class="badges-legend">金色印章 = 已解锁；灰色带锁 = 未解锁。点击徽章可查看获得条件与日期。</p>
+      <div id="badges-region"></div>
+    </section>
+
+  </main>
+</div>
+
+<p class="frame-note frame-note-end">「文脉童行」产品原型 · 仅供评审演示</p>
+
+<!-- 徽章详情弹层 -->
+<dialog class="dialog" data-dialog="badge" aria-labelledby="bd-name">
+  <div class="dialog-head">
+    <h2 class="dialog-title" id="bd-name">徽章详情</h2>
+    <button class="icon-btn dialog-close" type="button" data-dialog-close aria-label="关闭徽章详情弹层">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+    </button>
+  </div>
+  <div class="dialog-body">
+    <p class="stamp-stage">
+      <span class="badge-medal" id="bd-icon" aria-hidden="true">
+        <svg class="icon"><use href="#i-star"></use></svg>
+      </span>
+      <span id="bd-state"><span class="chip chip-muted">未解锁</span></span>
+    </p>
+    <p id="bd-cond">获得条件</p>
+    <p class="muted" id="bd-date">获得日期</p>
+  </div>
+  <div class="dialog-foot">
+    <button class="btn btn-primary btn-block" type="button" data-dialog-close data-autofocus>好的</button>
+  </div>
+</dialog>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

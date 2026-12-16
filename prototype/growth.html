@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>成长档案 · 文脉童行</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="growth">
+<p class="frame-note">手机画布预览 · 原型基准视口 375×812，桌面端呈现 390px 居中画布</p>
+
+<div class="device">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="appbar">
+    <div class="appbar-row">
+      <h1 class="appbar-title">成长档案</h1>
+      <span class="appbar-spacer"></span>
+      <span class="appbar-chip"><svg class="icon" aria-hidden="true"><use href="#i-growth-o"></use></svg>我的成长</span>
+    </div>
+    <p class="appbar-sub">记录每一次学习与打卡</p>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- 统计 + 时间轴整体走骨架/错误/渲染三态（AC-04：三态齐备屏） -->
+    <div class="section" id="growth-region"></div>
+  </main>
+
+  <div id="tabbar-slot"></div>
+</div>
+
+<p class="frame-note frame-note-end">「文脉童行」产品原型 · 仅供评审演示</p>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
