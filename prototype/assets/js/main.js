@@ -554,11 +554,16 @@
     if (confirmBtn) {
       confirmBtn.addEventListener('click', function () {
         if (!pendingCheckin) return;
-        applyCheckin(pendingCheckin.task, pendingCheckin.input);
+        /* 防重入：一次确认只入账一次（成功态后按钮不可再触发入账） */
+        var current = pendingCheckin;
+        pendingCheckin = null;
+        applyCheckin(current.task, current.input);
       });
     }
     if (skipBtn) {
       skipBtn.addEventListener('click', function () {
+        if (!pendingCheckin) return; /* 已确认/已中断后不再触发“中断”语义 */
+        pendingCheckin = null;
         WP.dialog.close('checkin');
         WP.toast('已中断本次打卡，任务保持未完成，随时可以再来');
         WP.announce('已中断本次打卡');
@@ -599,6 +604,7 @@
 
   function applyCheckin(task, input) {
     var newlyUnlocked = [];
+    var stampNew = false;
 
     var state = WP.store.update(function (s) {
       if (s.doneTasks.indexOf(task.id) === -1) s.doneTasks.push(task.id);
@@ -610,15 +616,22 @@
         s.streak += 1;
       }
 
-      s.counters.stamp += 1;
-      if (task.group === 'family') s.counters.family += 1;
+      /* 印章/亲子计数/时间轴按「任务 × 当日」幂等入账（与勾选态解耦：
+         取消勾选保留当日印章，重复确认不重复发放、不重复追加时间轴） */
+      if (!s.stampedTaskIds) s.stampedTaskIds = [];
+      stampNew = s.stampedTaskIds.indexOf(task.id) === -1;
+      if (stampNew) {
+        s.stampedTaskIds.push(task.id);
+        s.counters.stamp += 1;
+        if (task.group === 'family') s.counters.family += 1;
 
-      s.timelineExtra.push({
-        date: WP.dates.today,
-        type: 'checkin',
-        title: '完成「' + task.title + '」',
-        desc: '获得印章「' + task.stampName + '」'
-      });
+        s.timelineExtra.push({
+          date: WP.dates.today,
+          type: 'checkin',
+          title: '完成「' + task.title + '」',
+          desc: '获得印章「' + task.stampName + '」'
+        });
+      }
 
       newlyUnlocked = WP.badges.evaluate(s);
     });
@@ -649,7 +662,9 @@
     if (result) {
       result.textContent = '';
       result.appendChild(WP.icon('i-check'));
-      result.appendChild(el('span', null, '打卡成功，获得印章「' + task.stampName + '」'));
+      result.appendChild(el('span', null, stampNew
+        ? '打卡成功，获得印章「' + task.stampName + '」'
+        : '今日「' + task.title + '」已在打卡册，进度保持不变'));
     }
     if (streak) {
       streak.textContent = '连续打卡 ' + state.streak + ' 天 · 今日已完成 ' +
@@ -671,9 +686,13 @@
     if (success) success.hidden = false;
     if (okBtn) okBtn.focus();
 
-    WP.toast('打卡成功：' + task.title);
-    WP.announce('打卡成功，获得印章' + task.stampName + '，连续打卡 ' + state.streak + ' 天' +
-      (newlyUnlocked.length ? '，解锁徽章' + newlyUnlocked.map(function (b) { return b.name; }).join('、') : ''));
+    WP.toast(stampNew
+      ? '打卡成功：' + task.title
+      : '「' + task.title + '」今日已在打卡册，进度保持不变');
+    WP.announce(stampNew
+      ? '打卡成功，获得印章' + task.stampName + '，连续打卡 ' + state.streak + ' 天' +
+        (newlyUnlocked.length ? '，解锁徽章' + newlyUnlocked.map(function (b) { return b.name; }).join('、') : '')
+      : '「' + task.title + '」今日已在打卡册，进度保持不变');
   }
 
   function renderStreakBarIfPresent() {
@@ -775,12 +794,14 @@
 
     /* 去徽章墙入口 */
     var unlockedCount = Object.keys(state.badges).filter(function (k) { return state.badges[k].unlocked; }).length;
+    var entryText = '徽章墙 · 已收集 ' + unlockedCount + ' / ' + DATA.badges.length + ' 枚';
     var entry = el('a', 'card card-link mt-4');
     entry.href = 'badges.html';
-    entry.setAttribute('aria-label', '去徽章墙查看，已解锁 ' + unlockedCount + ' / ' + DATA.badges.length + ' 枚');
+    /* 可访问名包含可见文字（Label in Name，WCAG 2.5.3） */
+    entry.setAttribute('aria-label', entryText + '，去徽章墙查看');
     var entryRow = el('p', 'row-wrap');
     entryRow.appendChild(WP.icon('i-medal'));
-    entryRow.appendChild(el('span', null, '徽章墙 · 已收集 ' + unlockedCount + ' / ' + DATA.badges.length + ' 枚'));
+    entryRow.appendChild(el('span', null, entryText));
     entryRow.appendChild(WP.icon('i-chev', 'icon chevron'));
     entry.appendChild(entryRow);
     region.appendChild(entry);
@@ -964,13 +985,16 @@
 
     if (gateConfirm) gateConfirm.addEventListener('click', verify);
     if (gateInput) {
+      /* 错误清空挂在输入事件：Enter 提交后写入的内联错误不会被同一次按键清掉（键盘/鼠标行为一致） */
+      gateInput.addEventListener('input', function () {
+        if (gateError) gateError.textContent = '';
+        gateInput.removeAttribute('aria-invalid');
+      });
       gateInput.addEventListener('keydown', function (e) {
         if (e.key === 'Enter') {
           e.preventDefault();
           verify();
         }
-        if (gateError) gateError.textContent = '';
-        gateInput.removeAttribute('aria-invalid');
       });
     }
 
@@ -1077,7 +1101,8 @@
     sw.type = 'button';
     sw.setAttribute('role', 'switch');
     sw.setAttribute('aria-checked', isDisabled ? 'false' : 'true');
-    sw.setAttribute('aria-label', (isDisabled ? '上架任务：' : '下架任务：') + t.title);
+    /* 可访问名包含控件可见文字「已上架/已下架」（Label in Name，WCAG 2.5.3） */
+    sw.setAttribute('aria-label', (isDisabled ? '已下架，点击上架任务：' : '已上架，点击下架任务：') + t.title);
 
     var track = el('span', 'switch-track');
     track.setAttribute('aria-hidden', 'true');
@@ -1155,8 +1180,16 @@
       }
 
       WP.store.update(function (s) {
+        /* ID 防碰撞：按已占用序号顺延，删除后再新增不会复用序号（否则按 ID 匹配的
+           删除/下架/勾选会互相串扰） */
+        var seq = 1;
+        var candidate = 'custom-' + seq + '-' + WP.dates.today;
+        while (s.customTasks.some(function (c) { return c.id === candidate; })) {
+          seq += 1;
+          candidate = 'custom-' + seq + '-' + WP.dates.today;
+        }
         s.customTasks.push({
-          id: 'custom-' + (s.customTasks.length + 1) + '-' + WP.dates.today,
+          id: candidate,
           group: typeSelect ? typeSelect.value : 'learn',
           title: name,
           desc: '家长自定义任务，完成后可得印章。',

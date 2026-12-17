@@ -626,3 +626,11 @@
   font-size: var(--fs-s);
   text-align: center;
 }
+
+/* ---- [hidden] 特异性兜底 ----
+   与 base.css 的 [hidden]{display:none !important} 双保险：
+   以 (0,1,1) 特异性压过组件级 class display（.btn/.dialog-body/.dialog-foot/
+   .badge-unlock-line 等，均为 (0,1,0)），保证 el.hidden 全量生效（AC-10）。 */
+body [hidden] {
+  display: none;
+}

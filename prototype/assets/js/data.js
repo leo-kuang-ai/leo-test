@@ -485,7 +485,7 @@ window.WP_DATA = {
     { id: 'badge-study-10',      name: '博览群书', glyph: 'i-globe',  condition: '累计学习 10 篇内容', desc: '诗词、成语、节气读了个遍。' },
     { id: 'badge-family-3',      name: '家学渊源', glyph: 'i-flower', condition: '完成 3 次亲子协作任务', desc: '全家一起学文化。' },
     { id: 'badge-stamp-20',      name: '集章小达人', glyph: 'i-star', condition: '累计收集 20 枚印章', desc: '印章册快集满啦。' },
-    { id: 'badge-all-cats',      name: '行读四方', glyph: 'i-compass', condition: '学习过诗词、成语、节气、节日、非遗全部五类内容', desc: '五类内容各学过至少一篇。' }
+    { id: 'badge-all-cats',      name: '行读四方', glyph: 'i-compass-o', condition: '学习过诗词、成语、节气、节日、非遗全部五类内容', desc: '五类内容各学过至少一篇。' }
   ],
 
   /* 成长时间轴基线（P6，≥6 条；相对 demoToday 位于本周内）

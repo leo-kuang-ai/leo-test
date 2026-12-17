@@ -30,6 +30,14 @@ body {
   word-break: break-word;
 }
 
+/* ---- [hidden] 兜底（AC-10）----
+   author 级 display（.btn / .dialog-body / .dialog-foot / .badge-unlock-line 等）
+   优先级高于 UA 级 [hidden]{display:none}，会使 hidden 属性失效；
+   必须显式声明，保证 JS 侧 el.hidden = true/false 全量生效。 */
+[hidden] {
+  display: none !important;
+}
+
 /* ---- 标题与文本 ---- */
 h1, h2, h3, h4, p, ul, ol, figure {
   margin: 0;
@@ -64,12 +72,13 @@ b, strong { font-weight: 700; }
 :focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
-  border-radius: var(--r-s);
 }
 
-/* ---- 焦点占位：<main tabindex="-1"> 程序化聚焦时给一个极短的提示 ---- */
+/* ---- 焦点占位：<main tabindex="-1"> 程序化聚焦时给可见焦点 ----
+   （跳转链接激活后焦点落在本区，必须有可见指示，AC-11） */
 main:focus {
-  outline: none;
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
 }
 
 /* ---- 屏读专用 ---- */
