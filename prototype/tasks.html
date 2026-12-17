@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>任务 · 文脉童行</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="tasks">
+<p class="frame-note">手机画布预览 · 原型基准视口 375×812，桌面端呈现 390px 居中画布</p>
+
+<div class="device">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="appbar">
+    <div class="appbar-row">
+      <h1 class="appbar-title">任务</h1>
+      <span class="appbar-spacer"></span>
+      <span class="appbar-chip"><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>今日打卡</span>
+    </div>
+    <p class="appbar-sub">完成任务收集印章，连续打卡解锁徽章</p>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <section class="section" aria-labelledby="h-progress">
+      <h2 class="sr-only" id="h-progress">今日进度</h2>
+      <div class="ring-wrap">
+        <svg class="ring" id="ring-svg" width="88" height="88" viewBox="0 0 88 88" role="img" aria-label="今日任务完成 0 / 6">
+          <circle class="ring-track" cx="44" cy="44" r="34" fill="none" stroke-width="7"></circle>
+          <circle class="ring-bar" id="ring-bar" cx="44" cy="44" r="34" fill="none" stroke-width="7"
+                  stroke-dasharray="213.6" stroke-dashoffset="213.6" transform="rotate(-90 44 44)"></circle>
+          <text class="ring-num" id="ring-num" x="44" y="51" text-anchor="middle">0/6</text>
+        </svg>
+        <div class="ring-info">
+          <p class="ring-info-title">今日任务进度</p>
+          <p class="ring-info-sub" id="ring-sub">已完成 0 / 6，每完成一项得一枚印章</p>
+          <p class="ring-info-sub" id="streak-line">
+            <svg class="icon" aria-hidden="true"><use href="#i-flame"></use></svg>
+            <span>连续打卡 3 天</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="h-tasklist">
+      <h2 class="sr-only" id="h-tasklist">今日任务列表</h2>
+      <div id="tasks-region"></div>
+    </section>
+
+  </main>
+
+  <div id="tabbar-slot"></div>
+</div>
+
+<p class="frame-note frame-note-end">「文脉童行」产品原型 · 仅供评审演示</p>
+
+<!-- P5：打卡确认弹层 -->
+<dialog class="dialog" data-dialog="checkin" aria-labelledby="dlg-checkin-title">
+  <div class="dialog-head">
+    <h2 class="dialog-title" id="dlg-checkin-title">打卡确认</h2>
+    <button class="icon-btn dialog-close" type="button" data-dialog-close aria-label="关闭打卡确认弹层">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+    </button>
+  </div>
+
+  <div class="dialog-body" id="chk-confirm-state">
+    <p><b id="chk-task-title">任务名称</b></p>
+    <p class="muted" id="chk-desc">任务说明</p>
+    <p class="task-stamp" id="chk-stamp">
+      <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>
+      <span>确认后可获得印章</span>
+    </p>
+  </div>
+  <div class="dialog-foot" id="chk-confirm-foot">
+    <button class="btn btn-primary" type="button" id="chk-confirm" data-autofocus>确认打卡</button>
+    <button class="btn btn-quiet" type="button" id="chk-skip">中断 / 未完成</button>
+  </div>
+
+  <div id="chk-success" hidden>
+    <div class="stamp-stage">
+      <span class="stamp-seal" id="chk-seal" aria-hidden="true">
+        <svg class="icon"><use href="#i-star"></use></svg>
+      </span>
+      <p class="stamp-result" id="chk-result">
+        <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+        <span>打卡成功</span>
+      </p>
+      <p class="muted" id="chk-streak"></p>
+      <p class="badge-unlock-line" id="chk-badge" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#i-medal"></use></svg>
+        <span>解锁徽章</span>
+      </p>
+    </div>
+    <div class="dialog-foot">
+      <button class="btn btn-primary btn-block" type="button" id="chk-ok">好的</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

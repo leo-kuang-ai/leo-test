@@ -1,0 +1,221 @@
+/* ============================================================
+   文脉童行 · 基础层（base.css）
+   ------------------------------------------------------------
+   响应式定型（requirement.md §4.4 / design.md §8）：
+   - 320~414px：全宽自适应，无横向滚动、无重叠、无截断
+   - ≥768px：居中手机画布（390px 宽，圆角+外框+画布外说明）
+   - 横屏矮视口：画布退化为 100dvh 滚动容器，不崩坏
+   排版全部 rem/clamp，容器无固定高度，支持 200% 缩放（AC-17）。
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scrollbar-gutter: stable;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: 1.7;
+  color: var(--ink);
+  background: var(--paper);
+  overflow-x: clip; /* 双保险：杜绝页面级横向滚动（AC-18） */
+  word-break: break-word;
+}
+
+/* ---- [hidden] 兜底（AC-10）----
+   author 级 display（.btn / .dialog-body / .dialog-foot / .badge-unlock-line 等）
+   优先级高于 UA 级 [hidden]{display:none}，会使 hidden 属性失效；
+   必须显式声明，保证 JS 侧 el.hidden = true/false 全量生效。 */
+[hidden] {
+  display: none !important;
+}
+
+/* ---- 标题与文本 ---- */
+h1, h2, h3, h4, p, ul, ol, figure {
+  margin: 0;
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+h1 { font-size: var(--fs-xl); }
+h2 { font-size: var(--fs-l); }
+h3 { font-size: var(--fs-base); }
+h4 { font-size: var(--fs-m); }
+
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: var(--brand);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover { color: var(--brand-strong); }
+
+b, strong { font-weight: 700; }
+
+/* ---- 焦点环（AC-11：不得 outline:none 而无替代） ---- */
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* ---- 焦点占位：<main tabindex="-1"> 程序化聚焦时给可见焦点 ----
+   （跳转链接激活后焦点落在本区，必须有可见指示，AC-11） */
+main:focus {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+/* ---- 屏读专用 ---- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- 跳转链接（键盘直达主内容） ---- */
+.skip-link {
+  position: absolute;
+  left: var(--sp-4);
+  top: var(--sp-2);
+  z-index: 60;
+  padding: var(--sp-2) var(--sp-4);
+  min-height: var(--tap);
+  display: inline-flex;
+  align-items: center;
+  background: var(--surface);
+  color: var(--brand);
+  border: 2px solid var(--brand);
+  border-radius: var(--r-m);
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* ============================================================
+   画布壳：业务页 body > .frame-note + .device
+   <768px 全宽；≥768px 居中手机画布
+   ============================================================ */
+.device {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+}
+
+.frame-note {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  body {
+    background: var(--canvas-bg);
+    padding: var(--sp-8) var(--sp-4);
+  }
+
+  .frame-note {
+    display: block;
+    max-width: 390px;
+    margin: 0 auto var(--sp-3);
+    text-align: center;
+    color: var(--ink-2); /* 于 --canvas-bg ≈5.9:1 */
+    font-size: var(--fs-s);
+  }
+
+  .frame-note-end {
+    margin: var(--sp-3) auto 0;
+  }
+
+  .device {
+    width: 390px;
+    height: calc(100dvh - 2 * var(--sp-8));
+    min-height: 560px;
+    margin: 0 auto;
+    border-radius: var(--r-xl);
+    border: 1px solid var(--line-strong);
+    box-shadow: var(--shadow-device);
+    overflow: hidden;
+    overflow-y: auto; /* 画布内滚动：TabBar/Toast 钉在画布底部，内容不外溢（AC-20） */
+  }
+}
+
+/* ---- 横屏矮视口（AC-21）：画布退化为定高滚动容器 ---- */
+@media (min-width: 768px) and (max-height: 500px) {
+  body {
+    padding: 0;
+  }
+
+  .frame-note {
+    display: none;
+  }
+
+  .device {
+    height: 100dvh;
+    overflow-y: auto;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+  }
+}
+
+/* ---- 弹层打开时锁定背景滚动（AC-07） ---- */
+body.has-open-dialog {
+  overflow: hidden;
+}
+
+/* ---- 内联图标 ---- */
+.icon {
+  width: 1.25em;
+  height: 1.25em;
+  flex: none;
+  fill: currentColor;
+}
+
+/* ---- SVG 精灵图挂载点 ---- */
+.svg-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* ============================================================
+   动效降级（AC-16 / requirement §4.3）：
+   所有动画仅在用户未要求减弱动效时播放。
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

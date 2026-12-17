@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>首页 · 文脉童行</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="home">
+<p class="frame-note">手机画布预览 · 原型基准视口 375×812，桌面端呈现 390px 居中画布</p>
+
+<div class="device">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="appbar">
+    <div class="appbar-row">
+      <h1 class="appbar-title">首页</h1>
+      <span class="appbar-spacer"></span>
+      <span class="appbar-chip"><svg class="icon" aria-hidden="true"><use href="#i-scroll"></use></svg>文脉童行</span>
+    </div>
+    <p class="appbar-sub">每天一点传统文化，陪伴成长每一天</p>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <section class="section" aria-labelledby="h-today">
+      <h2 class="sr-only" id="h-today">今日文化推荐</h2>
+      <div id="home-today-region"></div>
+      <p class="streak-bar" id="streak-bar">
+        <svg class="icon" aria-hidden="true"><use href="#i-flame"></use></svg>
+        <span>连续打卡 3 天</span>
+      </p>
+    </section>
+
+    <section class="section" aria-labelledby="h-quick">
+      <div class="section-head">
+        <h2 class="section-title" id="h-quick">快捷入口</h2>
+      </div>
+      <div class="quick-grid">
+        <a class="quick-btn" href="discover.html">
+          <svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>
+          去学习
+          <small>诗词 · 成语 · 节气 · 节日 · 非遗</small>
+        </a>
+        <a class="quick-btn is-accent" href="tasks.html">
+          <svg class="icon" aria-hidden="true"><use href="#i-tasks-o"></use></svg>
+          去任务
+          <small>完成今日打卡，收集印章</small>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="h-reco">
+      <div class="section-head">
+        <h2 class="section-title" id="h-reco">为你推荐</h2>
+      </div>
+      <div id="home-reco"></div>
+      <p class="hscroll-hint">左右滑动查看更多；使用键盘时，先按 Tab 聚焦卡片区，再用 ← → 键滚动。</p>
+    </section>
+
+  </main>
+
+  <div id="tabbar-slot"></div>
+</div>
+
+<p class="frame-note frame-note-end">「文脉童行」产品原型 · 仅供评审演示</p>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
